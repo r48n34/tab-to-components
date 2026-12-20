@@ -84,6 +84,8 @@ describe("buildEditorUrl", () => {
       ideUrl("webstorm"),
     );
     expect(buildEditorUrl(MARKER, makeConfig(), "code")).toBe(ideUrl("code"));
+    expect(buildEditorUrl(MARKER, makeConfig(), "winc")).toBe(ideUrl("winc"));
+    expect(buildEditorUrl(MARKER, makeConfig(), "rscode")).toBe(ideUrl("rscode"));
   });
 
   it("keeps the plain url byte-identical when no ide is requested", () => {
@@ -115,7 +117,7 @@ describe("resolveEditorPath / resolveEditorTarget", () => {
   });
 
   it("carries the ide into the resolved target", () => {
-    for (const ide of ["code", "cursor", "webstorm", "trae"] as EditorIde[]) {
+    for (const ide of ["code", "cursor", "webstorm", "trae", "winc", "rscode"] as EditorIde[]) {
       expect(resolveEditorTarget(makeConfig(), MARKER, ide), ide).toEqual({
         url: ideUrl(ide),
         fullPath: FULL_PATH,
@@ -201,6 +203,30 @@ describe("openInEditor", () => {
     expect(onError).toHaveBeenCalledTimes(1);
     expect((onError.mock.calls[0] as [string])[0]).toBe(
       `Could not open in WebStorm. Copy: ${FULL_PATH}`,
+    );
+  });
+
+  it("names Winc in the failure toast with a copyable location", async () => {
+    const onError = vi.fn();
+    const fetchImpl = vi.fn(async () => ({ ok: false, status: 500 }));
+    await expect(
+      openInEditor(makeConfig(), MARKER, { fetchImpl, onError, ide: "winc" }),
+    ).resolves.toBe(false);
+
+    expect((onError.mock.calls[0] as [string])[0]).toBe(
+      `Could not open in Winc. Copy: ${FULL_PATH}`,
+    );
+  });
+
+  it("names RSCode in the failure toast with a copyable location", async () => {
+    const onError = vi.fn();
+    const fetchImpl = vi.fn(async () => ({ ok: false, status: 500 }));
+    await expect(
+      openInEditor(makeConfig(), MARKER, { fetchImpl, onError, ide: "rscode" }),
+    ).resolves.toBe(false);
+
+    expect((onError.mock.calls[0] as [string])[0]).toBe(
+      `Could not open in RSCode. Copy: ${FULL_PATH}`,
     );
   });
 

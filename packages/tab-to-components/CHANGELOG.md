@@ -3,6 +3,31 @@
 All notable changes to `tab-to-components` are documented here.
 This project follows [Semantic Versioning](https://semver.org/).
 
+## 0.7.0 - 2026-12-20
+
+Feature release: the **Winc** and **RSCode** IDEs. Defaults, existing options and output formats are unchanged; both editors are additive presets and click actions. Minor release, no breaking changes.
+
+### IDE presets
+
+- New `editor: "winc"` preset launches `winc <file>:<line>:<column>` for the [Winc](https://github.com/DEEIX-AI/Winc) IDE.
+- New `editor: "rscode"` preset launches `rscode -r -g <file>:<line>:<column>` for the [RSCode](https://github.com/rokartur/rscode) IDE, using the same reuse-window/goto arguments as VS Code.
+- Both commands run on the dev-server machine and must be on `PATH` (or reachable as that command). Missing executables report the usual copyable error toast.
+
+### Per-IDE click actions
+
+- New `"open-winc"` and `"open-rscode"` values for `clickActions`, ordered after `"open-trae"` in `TabToComponentsClickAction`. `"open-winc"` always opens `winc`; `"open-rscode"` always opens `rscode`. Like the existing `open-*` rows they ignore `editor`, work as the only row to skip the picker (for example `clickActions: ["open-winc"]`), and show `Opened <Component /> <file>:<line>:<column> in Winc` / `in RSCode` on success or the copyable failure toast when the CLI is unavailable.
+- Added `"Winc"` and `"RSCode"` to the browser `IDE_LABELS`, plus two original menu icons: `open-winc` uses a folded `W`, and `open-rscode` uses a terminal prompt with a cursor. The public `TabToComponentsEditorPreset` / `TabToComponentsClickAction` types and plugin option validation accept both additions.
+- No extension code changes were needed: the companion extension delegates **Open in IDE** to this plugin's endpoint and keeps its own five built-in rows. Its README now documents that the extension's overlay (used with `overlay: false` or `settingsSource: "extension"`) only supports those five rows; use the row `"open"` with `editor: "winc"` / `"rscode"`, or keep this plugin's overlay enabled (the default), to launch the new IDEs.
+
+### Tests and docs
+
+- Unit tests now cover both presets and actions across editor invocation, option validation, client config, menu metadata and icons, browser click feedback, and the editor middleware. The integration editor-endpoint test uses fake `winc` and `rscode` executables to verify the exact spawned arguments. Consumer type-checking in `verify:package` includes `"open-winc"` and `"open-rscode"`. Final result: unit 22 files / 549 passed + 1 POSIX-only skipped; integration 5 files / 40 passed; Vite 5+7 matrix 38 passed.
+- Updated the root and package READMEs (features, action table, options, preset table, per-IDE examples, compatibility and troubleshooting), the companion extension README's click-action notes, `PUBLISHING.md`, `DEVELOPMENT.md`, and regenerated `docs/compatibility-matrix.md` from a fresh 0.7.0 run: 13 tested, 13 works, 0 failing (headless-Chrome browser tier not run).
+
+### Packaging
+
+- Version bumped to `0.7.0` in `package.json` and `src/version.ts`; description and keywords include Winc and RSCode. The published payload is 23 files / 224.9 KiB and the browser client is 39,255 B (12,603 B gzip), inside the budgets enforced by `pnpm verify:package` (225 KiB payload, 40 KiB client).
+
 ## 0.6.0 - 2026-11-09
 
 Feature release: the optional pointer **crosshair ruler**. Defaults, existing options and output formats are unchanged; `crosshair` is additive and off by default.

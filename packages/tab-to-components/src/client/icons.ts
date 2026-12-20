@@ -17,6 +17,8 @@ export type MenuIconName =
   | "open-cursor"
   | "open-webstorm"
   | "open-trae"
+  | "open-winc"
+  | "open-rscode"
   | "copy-file"
   | "copy-path"
   | "copy-full-path"
@@ -47,6 +49,10 @@ export const MENU_ICON_PATHS: Record<MenuIconName, readonly string[]> = {
   "open-trae": [
     "M8 1.5c.7 3.2 2.3 4.8 5.5 5.5-3.2.7-4.8 2.3-5.5 5.5-.7-3.2-2.3-4.8-5.5-5.5 3.2-.7 4.8-2.3 5.5-5.5z",
   ],
+  // A folded W: jump to the source in Winc.
+  "open-winc": ["M2 4.5 4.5 11.5 8 5.5 11.5 11.5 14 4.5"],
+  // A terminal prompt and cursor: jump to the source in RSCode.
+  "open-rscode": ["M3.5 4.5 7 8l-3.5 3.5", "M8.5 11.5h4"],
   // A page with a folded corner: the file whose name is copied.
   "copy-file": [
     "M8.5 1.5H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6z",

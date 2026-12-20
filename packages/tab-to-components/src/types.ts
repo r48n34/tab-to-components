@@ -23,6 +23,8 @@ export type TabToComponentsOpenMode = "component" | "element" | "menu";
  * - `open-cursor`: open it in Cursor on the dev-server machine.
  * - `open-webstorm`: open it in WebStorm on the dev-server machine.
  * - `open-trae`: open it in Trae on the dev-server machine.
+ * - `open-winc`: open it in Winc on the dev-server machine.
+ * - `open-rscode`: open it in RSCode on the dev-server machine.
  * - `copy-file`: copy the bare file name, e.g. `MyBox.tsx`.
  * - `copy-path`: copy the project-relative path, e.g. `app/components/MyBox.tsx`.
  * - `copy-full-path`: copy the absolute path, e.g. `D:/proj/app/components/MyBox.tsx`.
@@ -42,6 +44,8 @@ export type TabToComponentsClickAction =
   | "open-cursor"
   | "open-webstorm"
   | "open-trae"
+  | "open-winc"
+  | "open-rscode"
   | "copy-file"
   | "copy-path"
   | "copy-full-path"
@@ -190,8 +194,9 @@ export interface EditorCommandConfig {
 /**
  * Which editor should open a source location.
  *
- * - `"cursor"`, `"code"`, `"trae"`, `"webstorm"`, `"subl"`, `"zed"`, `"vim"`, …
- *   use a built-in preset (the list lives in the README).
+ * - `"cursor"`, `"code"`, `"trae"`, `"webstorm"`, `"winc"`, `"rscode"`,
+ *   `"subl"`, `"zed"`, `"vim"`, … use a built-in preset (the list lives in
+ *   the README).
  * - `"auto"` hands the request back to Vite's built-in `/__open-in-editor`
  *   endpoint, which auto-detects the running editor and honours
  *   `LAUNCH_EDITOR`.
@@ -355,9 +360,9 @@ export interface TabToComponentsOptions {
    * Which editor opens a source location.
    *
    * Defaults to **VS Code** (`"code"`): the plugin launches `code` on the
-   * dev-server machine. Pass `"cursor"`, `"trae"`, `"webstorm"`, … for a
-   * preset, any command name, a command template, `{ command, args }`, a
-   * launcher function, or `"auto"` to go back to Vite's
+   * dev-server machine. Pass `"cursor"`, `"trae"`, `"webstorm"`, `"winc"`,
+   * `"rscode"`, … for a preset, any command name, a command template,
+   * `{ command, args }`, a launcher function, or `"auto"` to go back to Vite's
    * auto-detection / `LAUNCH_EDITOR`.
    *
    * @default "code"

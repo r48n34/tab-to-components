@@ -36,10 +36,11 @@ export const SETTINGS_VERSION = 1;
 /**
  * Which options win when the page also runs the tab-to-components Vite plugin.
  *
- * - `plugin`: follow the plugin's `keyboard`, `open`, `clickActions`, `menu` and
- *   `theme`; while the plugin's own overlay is on the page the extension stays
- *   idle, and when the plugin sets `overlay: false` the extension renders its
- *   overlay with those plugin values.
+ * - `plugin`: while the plugin's own overlay is on the page the extension stays
+ *   idle. When the plugin sets `overlay: false` the extension renders its
+ *   overlay with the plugin's `keyboard`, `open`, `menu`, `theme` and crosshair
+ *   values. `clickActions` is filtered to the extension's five supported rows,
+ *   so the plugin's per-IDE rows and custom templates are plugin-overlay only.
  * - `extension`: take over the page overlay and use the extension's settings.
  */
 export type SettingsSource = "plugin" | "extension";

@@ -67,9 +67,9 @@ export function resolveEditorPath(
  *
  *   base + editorEndpoint + "?file=" + encodeURIComponent(root + "/" + relPath + ":line:column")
  *
- * A per-IDE action appends `&ide=<code|cursor|webstorm|trae>`; the plain `open`
- * action sends no extra query parameters (the e2e harness asserts on that
- * exact string).
+ * A per-IDE action appends `&ide=<code|cursor|webstorm|trae|winc|rscode>`; the
+ * plain `open` action sends no extra query parameters (the e2e harness asserts
+ * on that exact string).
  */
 export function buildEditorUrl(
   entry: EditorUrlInput,

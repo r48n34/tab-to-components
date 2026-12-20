@@ -13,6 +13,8 @@ const ICONS: MenuIconName[] = [
   "open-cursor",
   "open-webstorm",
   "open-trae",
+  "open-winc",
+  "open-rscode",
   "copy-file",
   "copy-path",
   "copy-full-path",

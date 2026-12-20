@@ -68,8 +68,8 @@ describe("editorNameOf", () => {
 });
 
 describe("presetEditorArgs", () => {
-  it("uses --goto for VS Code, Cursor, Trae and other VS Code family editors", () => {
-    for (const editor of ["code", "code-insiders", "cursor", "trae", "codium"]) {
+  it("uses --goto for VS Code, Cursor, Trae, RSCode and other VS Code family editors", () => {
+    for (const editor of ["code", "code-insiders", "cursor", "trae", "rscode", "codium"]) {
       expect(presetEditorArgs(editor, TARGET), editor).toEqual([
         "-r",
         "-g",
@@ -95,8 +95,8 @@ describe("presetEditorArgs", () => {
     ]);
   });
 
-  it("uses file:line:column for colon-style editors", () => {
-    for (const editor of ["zed", "subl", "atom", "charm"]) {
+  it("uses file:line:column for colon-style editors, including Winc", () => {
+    for (const editor of ["zed", "subl", "atom", "charm", "winc"]) {
       expect(presetEditorArgs(editor, TARGET), editor).toEqual([
         "D:/app/src/App.tsx:12:7",
       ]);
@@ -126,17 +126,21 @@ describe("presetEditorArgs", () => {
 });
 
 describe("IDE ids and click actions", () => {
-  it("lists exactly the four supported IDE ids", () => {
-    expect(IDE_IDS).toEqual(["code", "cursor", "webstorm", "trae"]);
+  it("lists exactly the six supported IDE ids", () => {
+    expect(IDE_IDS).toEqual(["code", "cursor", "webstorm", "trae", "winc", "rscode"]);
   });
 
   it("recognises every IDE id and nothing else", () => {
-    for (const ide of ["code", "cursor", "webstorm", "trae"] as IdeId[]) {
+    for (const ide of ["code", "cursor", "webstorm", "trae", "winc", "rscode"] as IdeId[]) {
       expect(isIdeId(ide), ide).toBe(true);
     }
     for (const value of [
       "phpstorm",
+      "Winc",
+      "RSCode",
       "open-cursor",
+      "open-winc",
+      "open-rscode",
       "auto",
       "Cursor",
       "",
@@ -157,6 +161,8 @@ describe("IDE ids and click actions", () => {
       "open-cursor": "cursor",
       "open-webstorm": "webstorm",
       "open-trae": "trae",
+      "open-winc": "winc",
+      "open-rscode": "rscode",
       "copy-file": null,
       "copy-path": null,
       "copy-full-path": null,
@@ -179,6 +185,14 @@ describe("resolveEditorInvocation", () => {
   it("resolves preset names", () => {
     expect(resolveEditorInvocation("cursor", TARGET)).toEqual({
       command: "cursor",
+      args: ["-r", "-g", "D:/app/src/App.tsx:12:7"],
+    });
+    expect(resolveEditorInvocation("winc", TARGET)).toEqual({
+      command: "winc",
+      args: ["D:/app/src/App.tsx:12:7"],
+    });
+    expect(resolveEditorInvocation("rscode", TARGET)).toEqual({
+      command: "rscode",
       args: ["-r", "-g", "D:/app/src/App.tsx:12:7"],
     });
   });
@@ -424,6 +438,7 @@ describe("every preset family", () => {
     for (const editor of [
       "windsurf",
       "trae",
+      "rscode",
       "antigravity",
       "C:/Program Files/Code/Code.exe",
     ]) {
@@ -448,7 +463,7 @@ describe("every preset family", () => {
   });
 
   it("uses colon-style arguments", () => {
-    for (const editor of ["sublime_text", "textmate", "wstorm", "atom"]) {
+    for (const editor of ["sublime_text", "textmate", "wstorm", "atom", "winc"]) {
       expect(presetEditorArgs(editor, TARGET), editor).toEqual([
         "D:/app/src/App.tsx:12:7",
       ]);

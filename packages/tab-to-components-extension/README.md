@@ -101,7 +101,7 @@ live to open tabs.
 | `disabledOrigins` | `[]` | Origins where the overlay is off. |
 | `keyboard` | `["alt"]` | Modifier(s) that arm the inspector; all must be held. |
 | `open` | `"component"` | What Alt+click targets: `component`, `element`, or `menu` (chain picker). |
-| `clickActions` | `["open","copy-file","copy-full-path"]` | Rows in the action picker, in order. A single row runs immediately. `open` is hidden when the page does not run the Vite plugin. |
+| `clickActions` | `["open","copy-file","copy-full-path"]` | Rows in the action picker, in order, from the extension's five rows: `open`, `copy-file`, `copy-path`, `copy-full-path`, `copy-location`. A single row runs immediately. `open` is hidden when the page does not run the Vite plugin. Plugin-only rows such as `open-winc`, `open-rscode`, `open-code` and `customActions` are not available in the extension UI; see [Differences from the Vite plugin](#differences-from-the-vite-plugin). |
 | `menu` | `true` | Enable the Alt+right-click chain picker. |
 | `theme` | `"dark"` | Overlay theme (`dark` or `light`). |
 | `crosshair` | `false` | Show the crosshair ruler while the `keyboard` modifier is held: `false`, `true`, `"both"`, `"x"` or `"y"`. |
@@ -227,17 +227,25 @@ world so it can use `chrome.storage`, the clipboard and `chrome.runtime`.
 | App changes | none | add plugin to Vite config |
 | Location source | React runtime metadata (React 18) / dev source maps (React 19) | `data-ttc` attributes injected at transform time |
 | Open in IDE | only when the page runs the plugin, delegated to its dev-server endpoint | dev server launches any editor command |
-| Click actions | five built-in path/copy rows | the same five rows plus per-IDE actions, AI/share presets (`copy-ai-context`, `copy-mention`, `copy-markdown`, `copy-chain`) and team-defined `customActions` templates |
+| Click actions | five built-in rows: `open`, `copy-file`, `copy-path`, `copy-full-path`, `copy-location` | those five rows plus per-IDE actions (`open-code`, `open-cursor`, `open-trae`, `open-webstorm`, `open-winc`, `open-rscode`), AI/share presets (`copy-ai-context`, `copy-mention`, `copy-markdown`, `copy-chain`) and team-defined `customActions` templates |
 | Supported frameworks | any React dev server (Vite verified) | Vite-based frameworks, including SSR |
 | SSR-safe markers | n/a | yes (`data-ttc` identical server/client) |
 | Requires dev source maps | React 19 only | no |
 
 The two can be used together. `settingsSource` decides which configuration wins:
 
-- **`plugin`** (default): the extension follows the plugin's `keyboard`, `open`,
-  `clickActions`, `menu`, `theme` and crosshair options, and stays idle while
-  the plugin's own overlay is on the page. With the plugin installed as `overlay: false`
-  (markers only), the extension renders its overlay using those plugin options.
+- **`plugin`** (default): the extension stays idle while the plugin's own
+  overlay is on the page (the default), so that overlay handles the full
+  `clickActions` list, including `open-winc` and `open-rscode`. With the plugin
+  installed as `overlay: false` (markers only), the extension renders its
+  overlay and mirrors the plugin's `keyboard`, `open`, `menu`, `theme` and
+  crosshair options. Its `clickActions` only accepts the five rows listed in
+  [Settings](#settings): per-IDE actions (for example `open-code`, `open-winc`,
+  `open-rscode`), AI/share presets and `customActions` are ignored, and the
+  extension falls back to its defaults if no supported row remains. To open
+  Winc or RSCode from the extension overlay, use the `"open"` row with the
+  plugin's `editor: "winc"` or `editor: "rscode"` setting (which also works
+  with `"auto"`); the extension delegates that launch to the plugin endpoint.
 - **`extension`**: the extension takes over — it hides the plugin's overlay and
   uses its own settings. **Open in IDE** still goes through the plugin either
   way.

@@ -367,9 +367,16 @@ describe("source action picker", () => {
     expect(actionRows()).toHaveLength(0);
   });
 
-  it("offers the four per-IDE open actions with their own icons", () => {
+  it("offers the six per-IDE open actions with their own icons", () => {
     setConfig({
-      clickActions: ["open-code", "open-cursor", "open-webstorm", "open-trae"],
+      clickActions: [
+        "open-code",
+        "open-cursor",
+        "open-webstorm",
+        "open-trae",
+        "open-winc",
+        "open-rscode",
+      ],
     });
     const button = mountReactButton();
     install();
@@ -380,12 +387,14 @@ describe("source action picker", () => {
     expect(click.defaultPrevented).toBe(true);
 
     const rows = actionRows();
-    expect(rows).toHaveLength(4);
+    expect(rows).toHaveLength(6);
     expect(rows.map((row) => row.textContent)).toEqual([
       "Open in VS Code  app/routes/home.tsx:19:7",
       "Open in Cursor  app/routes/home.tsx:19:7",
       "Open in WebStorm  app/routes/home.tsx:19:7",
       "Open in Trae  app/routes/home.tsx:19:7",
+      "Open in Winc  app/routes/home.tsx:19:7",
+      "Open in RSCode  app/routes/home.tsx:19:7",
     ]);
     expect(
       rows.map((row) =>
@@ -396,6 +405,8 @@ describe("source action picker", () => {
       "open-cursor",
       "open-webstorm",
       "open-trae",
+      "open-winc",
+      "open-rscode",
     ]);
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -443,6 +454,50 @@ describe("source action picker", () => {
     await vi.waitFor(() => {
       expect(shadow.textContent ?? "").toContain(
         "Opened <Button /> app/routes/home.tsx:19:7 in Trae",
+      );
+    });
+  });
+
+  it("opens Winc directly with ide=winc when it is the only action", async () => {
+    setConfig({ clickActions: ["open-winc"] });
+    const button = mountReactButton();
+    install();
+
+    pressAlt();
+    altClick(button);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "/__open-in-editor?file=D%3A%2Fproj%2Fapp%2Froutes%2Fhome.tsx%3A19%3A7&ide=winc",
+    );
+    expect(actionRows()).toHaveLength(0);
+
+    const shadow = shadowRoot();
+    await vi.waitFor(() => {
+      expect(shadow.textContent ?? "").toContain(
+        "Opened <Button /> app/routes/home.tsx:19:7 in Winc",
+      );
+    });
+  });
+
+  it("opens RSCode directly with ide=rscode when it is the only action", async () => {
+    setConfig({ clickActions: ["open-rscode"] });
+    const button = mountReactButton();
+    install();
+
+    pressAlt();
+    altClick(button);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe(
+      "/__open-in-editor?file=D%3A%2Fproj%2Fapp%2Froutes%2Fhome.tsx%3A19%3A7&ide=rscode",
+    );
+    expect(actionRows()).toHaveLength(0);
+
+    const shadow = shadowRoot();
+    await vi.waitFor(() => {
+      expect(shadow.textContent ?? "").toContain(
+        "Opened <Button /> app/routes/home.tsx:19:7 in RSCode",
       );
     });
   });

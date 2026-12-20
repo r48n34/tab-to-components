@@ -609,7 +609,7 @@ describe("per-IDE click actions", () => {
     // Defaults are ["open", "copy-file", "copy-full-path"]: no per-IDE action.
     const { handler } = createIdeHarness();
 
-    for (const ide of ["code", "cursor", "webstorm", "trae"]) {
+    for (const ide of ["code", "cursor", "webstorm", "trae", "winc", "rscode"]) {
       const result = await invoke(
         handler,
         `${editorUrl(SOURCE_MARKER)}&ide=${ide}`,
@@ -618,6 +618,30 @@ describe("per-IDE click actions", () => {
       expect(result.status, ide).toBe(400);
       expect(result.body, ide).toContain("invalid `ide`");
     }
+  });
+
+  it("names open-winc among the accepted clickActions in the rejection", async () => {
+    const { handler } = createIdeHarness({ clickActions: ["open-cursor"] });
+
+    const result = await invoke(
+      handler,
+      `${editorUrl(SOURCE_MARKER)}&ide=winc`,
+    );
+
+    expect(result.status).toBe(400);
+    expect(result.body).toContain("open-winc");
+  });
+
+  it("names open-rscode among the accepted clickActions in the rejection", async () => {
+    const { handler } = createIdeHarness({ clickActions: ["open-cursor"] });
+
+    const result = await invoke(
+      handler,
+      `${editorUrl(SOURCE_MARKER)}&ide=rscode`,
+    );
+
+    expect(result.status).toBe(400);
+    expect(result.body).toContain("open-rscode");
   });
 
   it("returns a 500 when the configured IDE command is missing from PATH", async () => {

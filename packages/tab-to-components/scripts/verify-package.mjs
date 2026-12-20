@@ -180,8 +180,9 @@ check("publishes no source maps", publishedMaps.length === 0, publishedMaps.join
 // support documentation to ~185 KiB. The 0.6.0 crosshair ruler and its docs take
 // it to ~196 KiB, and the multi-unit crosshair readout and its docs bring it to
 // ~201 KiB; the validated crosshair colors add the named-color table and their
-// docs (~212 KiB), and the measurement points with their docs take it to ~217
-// KiB. The budget tracks the current release line rather than the original
+// docs (~212 KiB), the measurement points with their docs take it to ~217
+// KiB, and the 0.7.0 Winc and RSCode presets/actions with their docs take it
+// to ~224.9 KiB. The budget tracks the current release line rather than the original
 // 112 KiB.
 check("published payload is small", publishedBytes <= 225 * 1024, `${(publishedBytes / 1024).toFixed(1)} KiB`);
 // The browser runtime is minified by scripts/build.mjs; keep it that way so the
@@ -190,7 +191,8 @@ check("published payload is small", publishedBytes <= 225 * 1024, `${(publishedB
 // the AI/share presets, the custom-template engine and three more icons take it
 // to ~29.0 KiB; the 0.6.0 crosshair ruler takes it to ~31.6 KiB, and the
 // multi-unit readout to ~32.6 KiB, the crosshair color validation to ~34.9 KiB,
-// and the crosshair measurement points to ~37.7 KiB.
+// the crosshair measurement points to ~37.7 KiB, and the 0.7.0 Winc and RSCode
+// labels and icon to ~38.3 KiB.
 check("client runtime is minified", clientBytes > 0 && clientBytes <= 40 * 1024, `${clientBytes} bytes`);
 for (const leaked of ["src/index.ts", "test/plugin.test.ts", "scripts/build.mjs"]) {
   check(`does not publish ${leaked}`, !publishedFiles.includes(leaked));
@@ -280,7 +282,7 @@ fs.writeFileSync(
     '  { id: "issue", label: "Copy for issue", copy: "{name} — {location}\\n{chain}", icon: "sparkles" },',
     '  { id: "plain", label: "Copy path", copy: "{absPath}" },',
     "];",
-    'const clickActions: TabToComponentsClickAction[] = ["open", "open-cursor", "copy-ai-context", "copy-markdown"];',
+    'const clickActions: TabToComponentsClickAction[] = ["open", "open-cursor", "open-winc", "open-rscode", "copy-ai-context", "copy-markdown"];',
     "const options: TabToComponentsOptions = {",
     '  keyboard: ["alt", "meta"],',
     '  open: "element",',

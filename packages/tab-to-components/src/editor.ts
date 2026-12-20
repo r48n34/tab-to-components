@@ -24,6 +24,7 @@ const VSCODE_FAMILY = new Set([
   "cursor",
   "windsurf",
   "trae",
+  "rscode",
   "antigravity",
 ]);
 
@@ -46,6 +47,7 @@ const COLON_FAMILY = new Set([
   "sublime",
   "sublime_text",
   "textmate",
+  "winc",
   "zed",
   "wstorm",
   "charm",
@@ -63,7 +65,7 @@ export interface EditorCommand {
 }
 
 /** IDE a per-IDE click action launches on the dev-server machine. */
-export const IDE_IDS = ["code", "cursor", "webstorm", "trae"] as const;
+export const IDE_IDS = ["code", "cursor", "webstorm", "trae", "winc", "rscode"] as const;
 
 /** One IDE handled by the per-IDE click actions (`open-code`, …). */
 export type IdeId = (typeof IDE_IDS)[number];
@@ -89,6 +91,10 @@ export function ideOfClickAction(
       return "webstorm";
     case "open-trae":
       return "trae";
+    case "open-winc":
+      return "winc";
+    case "open-rscode":
+      return "rscode";
     default:
       return null;
   }
@@ -156,7 +162,7 @@ function targetArgument(target: EditorTarget): string {
 /**
  * Arguments that open `target` for a known editor, or `undefined` when the
  * command is not a preset. Mirrors the launch-editor mappings that VS Code,
- * Cursor, Trae, JetBrains, Sublime, Zed, Vim and Emacs users rely on.
+ * Cursor, Trae, Winc, RSCode, JetBrains, Sublime, Zed, Vim and Emacs users rely on.
  */
 export function presetEditorArgs(
   command: string,

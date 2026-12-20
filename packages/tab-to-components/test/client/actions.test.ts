@@ -50,6 +50,8 @@ const ACTIONS: ClickAction[] = [
   "open-cursor",
   "open-webstorm",
   "open-trae",
+  "open-winc",
+  "open-rscode",
   "copy-file",
   "copy-path",
   "copy-full-path",
@@ -67,6 +69,8 @@ const OPEN_ACTIONS: ClickAction[] = [
   "open-cursor",
   "open-webstorm",
   "open-trae",
+  "open-winc",
+  "open-rscode",
 ];
 
 describe("source action labels", () => {
@@ -77,6 +81,8 @@ describe("source action labels", () => {
       "Open in Cursor",
       "Open in WebStorm",
       "Open in Trae",
+      "Open in Winc",
+      "Open in RSCode",
       "Copy file name",
       "Copy relative path",
       "Copy full path",
@@ -90,8 +96,10 @@ describe("source action labels", () => {
 
   it("shows the value each path action would copy", () => {
     expect(
-      ACTIONS.slice(0, 9).map((action) => sourceActionDetail(action, CONTEXT)),
+      ACTIONS.slice(0, 11).map((action) => sourceActionDetail(action, CONTEXT)),
     ).toEqual([
+      "app/components/MyBox.tsx:12:5",
+      "app/components/MyBox.tsx:12:5",
       "app/components/MyBox.tsx:12:5",
       "app/components/MyBox.tsx:12:5",
       "app/components/MyBox.tsx:12:5",
@@ -128,6 +136,8 @@ describe("source action icons", () => {
       "open-cursor",
       "open-webstorm",
       "open-trae",
+      "open-winc",
+      "open-rscode",
       "copy-file",
       "copy-path",
       "copy-full-path",
@@ -317,6 +327,8 @@ describe("sourceActionIde", () => {
       "cursor",
       "webstorm",
       "trae",
+      "winc",
+      "rscode",
       null,
       null,
       null,
@@ -354,6 +366,8 @@ describe("IDE_LABELS", () => {
       cursor: "Cursor",
       webstorm: "WebStorm",
       trae: "Trae",
+      winc: "Winc",
+      rscode: "RSCode",
     } satisfies Record<EditorIde, string>);
   });
 

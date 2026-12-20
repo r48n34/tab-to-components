@@ -61,7 +61,7 @@ commit:
    `src/version.ts` together (a unit test asserts they match) and add the
    changelog entry, dated with the release day.
 2. Commit the release, then tag that exact commit:
-   `git tag -a v0.6.0 -m "v0.6.0"`.
+   `git tag -a v0.7.0 -m "v0.7.0"`.
 3. Push the commit and the tag, wait for `pnpm gate` on CI, then publish from the
    tagged commit with `pnpm --filter tab-to-components publish` (or
    `npm publish` inside `packages/tab-to-components`). `prepublishOnly` builds

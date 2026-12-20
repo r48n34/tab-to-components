@@ -85,6 +85,8 @@ const VALID_CLICK_ACTIONS: TabToComponentsClickAction[] = [
   "open-cursor",
   "open-webstorm",
   "open-trae",
+  "open-winc",
+  "open-rscode",
   "copy-file",
   "copy-path",
   "copy-full-path",
@@ -330,7 +332,7 @@ function matchEditorEndpoint(
  * TanStack Start and Remix v2, on React 18 and React 19.
  *
  * By default the location is opened in VS Code (`code`); pass `editor` to use
- * Cursor, Trae, WebStorm, any other command, or `"auto"` for Vite's
+ * Cursor, Trae, WebStorm, Winc, RSCode, any other command, or `"auto"` for Vite's
  * launch-editor auto-detection.
  */
 export function tabToComponents(
@@ -659,7 +661,7 @@ export function tabToComponents(
           if (!isIdeId(rawIde) || !ideLaunchers.has(rawIde)) {
             response.statusCode = 400;
             response.end(
-              "tab-to-components: invalid `ide` parameter (expected one of the configured open-code, open-cursor, open-webstorm or open-trae click actions)",
+              "tab-to-components: invalid `ide` parameter (expected one of the configured open-code, open-cursor, open-webstorm, open-trae, open-winc or open-rscode click actions)",
             );
             return;
           }

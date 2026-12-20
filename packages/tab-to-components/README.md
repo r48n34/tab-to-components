@@ -15,7 +15,7 @@ See the [changelog](https://github.com/r48n34/tab-to-components/blob/main/packag
 
 - Zero app-code changes — no `entry.client.tsx` edit, no root route edit, no React runtime patching.
 - Works in `react-router dev` (SSR, streaming, SPA mode), TanStack Start, Astro islands, Vike SSR, Remix v2 **and** plain Vite.
-- **Opens VS Code by default**; `editor: "cursor" | "trae" | "webstorm" | …`, a command template, a launcher function, or `"auto"` for auto-detection.
+- **Opens VS Code by default**; `editor: "cursor" | "trae" | "winc" | "rscode" | "webstorm" | …`, a command template, a launcher function, or `"auto"` for auto-detection.
 - **Open or copy:** the Alt+click picker can open the source in your IDE or copy the file name (`MyBox.tsx`), the project-relative path, the full absolute path (`D:/proj/app/components/MyBox.tsx`), or `path:line:column` to the clipboard.
 - **Paste-ready context:** optional **Copy for AI** (target + component chain), **Copy @mention**, **Copy as Markdown** and **Copy component chain** rows, plus `customActions` templates for team-specific copy formats.
 - **Measure while you inspect:** the optional crosshair ruler reads the pointer's `x`/`y` in `px`, `cm`, `mm`, `in` or `rem`, with drop-point distance labels and theme-aware or custom colors.
@@ -144,7 +144,7 @@ Remix v2 supports Vite 5/6 and React 18. Remix v1 uses its classic esbuild compi
 | Hold <kbd>Alt</kbd> + move the mouse | The element under the cursor is outlined; a label shows `<Component />` and `file:line:column`. |
 | Hold the modifier (with `crosshair` on) | An optional ruler appears at the pointer while the `keyboard` modifier is held: a vertical line with the viewport `x` pill at the top and a horizontal line with the `y` pill on the left. Release the key to hide it. See [Crosshair](#crosshair). |
 | Hold the modifier + press the point key (default <kbd>Z</kbd>) | Drops a measurement point at the pointer; each new point is joined to the previous one and the segment is labelled with its length in the `crosshairUnit` units. Release the modifier, scroll, or blur the window to clear all points. See [Crosshair](#crosshair). |
-| <kbd>Alt</kbd> + left click | Opens the **source action picker** for the nearest component usage site (e.g. the `<Button />` line in your page): **Open in IDE**, **Copy file name** (`MyBox.tsx`), **Copy full path** (`D:/proj/app/components/MyBox.tsx`), or open directly in a specific IDE — VS Code, Cursor, WebStorm or Trae. Optional `copy-ai-context`, `copy-mention`, `copy-markdown` and `copy-chain` rows cover AI tools and chat, and `customActions` adds team-defined copy rows. Falls back to the clicked element when it was rendered directly. |
+| <kbd>Alt</kbd> + left click | Opens the **source action picker** for the nearest component usage site (e.g. the `<Button />` line in your page): **Open in IDE**, **Copy file name** (`MyBox.tsx`), **Copy full path** (`D:/proj/app/components/MyBox.tsx`), or open directly in a specific IDE — VS Code, Cursor, WebStorm, Trae, Winc or RSCode. Optional `copy-ai-context`, `copy-mention`, `copy-markdown` and `copy-chain` rows cover AI tools and chat, and `customActions` adds team-defined copy rows. Falls back to the clicked element when it was rendered directly. |
 | <kbd>Alt</kbd> + right click | Opens the **component chain picker** listing every marked JSX ancestor (`<button />`, `<Button />`, `<Card />`, …). Click a row, or use <kbd>↑</kbd>/<kbd>↓</kbd>/<kbd>Enter</kbd>, <kbd>Esc</kbd> to close. |
 | After an action | A short toast confirms the file that was opened or the text that was copied. |
 
@@ -213,6 +213,8 @@ tabToComponents({
 | `"open-cursor"` | — | `Opened <Button /> app/routes/home.tsx:19:7 in Cursor` |
 | `"open-webstorm"` | — | `Opened <Button /> app/routes/home.tsx:19:7 in WebStorm` |
 | `"open-trae"` | — | `Opened <Button /> app/routes/home.tsx:19:7 in Trae` |
+| `"open-winc"` | — | `Opened <Button /> app/routes/home.tsx:19:7 in Winc` |
+| `"open-rscode"` | — | `Opened <Button /> app/routes/home.tsx:19:7 in RSCode` |
 | `"copy-file"` | `MyBox.tsx` | `Copied file name: MyBox.tsx` |
 | `"copy-path"` | `app/components/MyBox.tsx` | `Copied path: app/components/MyBox.tsx` |
 | `"copy-full-path"` | `D:/proj/app/components/MyBox.tsx` | `Copied full path: D:/proj/app/components/MyBox.tsx` |
@@ -224,7 +226,7 @@ tabToComponents({
 
 The picker supports the mouse and the keyboard (<kbd>↑</kbd>/<kbd>↓</kbd>, <kbd>Home</kbd>/<kbd>End</kbd>, <kbd>Enter</kbd>/<kbd>Space</kbd>, <kbd>Esc</kbd>). Every row refers to the **same source location** the row would open — the nearest component usage site, or the clicked element for `open: "element"`; use <kbd>Alt</kbd>+right click to reach another marked ancestor. “Copy full path” joins the injected Vite project root with the marker path, so it is the path on the **dev-server machine** (a container/WSL/SSH path if the server runs there). Copying uses `navigator.clipboard.writeText` on localhost and falls back to `document.execCommand("copy")` when the Clipboard API is unavailable; if both fail the toast shows the text so it can be copied manually. `clickActions` is ignored when `open: "menu"` is used — that mode keeps the component chain picker on left click.
 
-The per-IDE rows ignore the `editor` option: `"open"` still follows `editor` (VS Code by default), while `"open-webstorm"` always launches `webstorm`. Each command — `code`, `cursor`, `webstorm` or `trae` — must be launchable from the dev-server machine (on `PATH`, or reachable as that command); `webstorm` uses the JetBrains CLI arguments and the other three use the VS Code-family `-r -g` arguments. If an IDE is missing, the terminal logs the failure and the toast shows the full `path:line:column` so you can copy it, e.g. `Could not open in WebStorm. Copy: D:/proj/app/components/MyBox.tsx:12:5`.
+The per-IDE rows ignore the `editor` option: `"open"` still follows `editor` (VS Code by default), while `"open-webstorm"` always launches `webstorm`. Each command — `code`, `cursor`, `webstorm`, `trae`, `winc` or `rscode` — must be launchable from the dev-server machine (on `PATH`, or reachable as that command); `webstorm` uses the JetBrains CLI arguments, `winc` receives `<file>:<line>:<column>`, and the rest use the VS Code-family `-r -g` arguments. If an IDE is missing, the terminal logs the failure and the toast shows the full `path:line:column` so you can copy it, e.g. `Could not open in WebStorm. Copy: D:/proj/app/components/MyBox.tsx:12:5`.
 
 ### Custom copy actions
 
@@ -310,7 +312,7 @@ tabToComponents({
   crosshairPointKey: "z",     // default: "z"; one letter or digit
   overlay: "all",
   ssr: true,
-  editor: "code",              // default: VS Code; "cursor", "trae", { command, args }, fn
+  editor: "code",              // default: VS Code; "cursor", "trae", "winc", "rscode", { command, args }, fn
   include: [/^app\//],
   exclude: [/\.stories\.tsx$/],
   editorEndpoint: "__ttc/open-in-editor",
@@ -322,7 +324,7 @@ tabToComponents({
 | --- | --- | --- |
 | `keyboard` | `"alt"` | Modifier key(s) that arm the inspector: `"alt"`, `"ctrl"`, `"meta"`, `"shift"`, or an array (all must be held). |
 | `open` | `"component"` | What a modifier + click opens: `"component"` = nearest component usage site (with fallback), `"element"` = the clicked element's own JSX site, `"menu"` = show the picker instead. |
-| `clickActions` | `["open", "copy-file", "copy-full-path"]` | Rows of the modifier + left-click source action picker, in order: `"open"`, `"open-code"`, `"open-cursor"`, `"open-webstorm"`, `"open-trae"`, `"copy-file"`, `"copy-path"`, `"copy-full-path"`, `"copy-location"`, `"copy-ai-context"`, `"copy-mention"`, `"copy-markdown"`, `"copy-chain"` (or a single value). One action skips the picker. The `open-*` rows open in that specific IDE regardless of `editor`. Ignored for `open: "menu"`. See [Copy source paths](#copy-source-paths). |
+| `clickActions` | `["open", "copy-file", "copy-full-path"]` | Rows of the modifier + left-click source action picker, in order: `"open"`, `"open-code"`, `"open-cursor"`, `"open-webstorm"`, `"open-trae"`, `"open-winc"`, `"open-rscode"`, `"copy-file"`, `"copy-path"`, `"copy-full-path"`, `"copy-location"`, `"copy-ai-context"`, `"copy-mention"`, `"copy-markdown"`, `"copy-chain"` (or a single value). One action skips the picker. The `open-*` rows open in that specific IDE regardless of `editor`. Ignored for `open: "menu"`. See [Copy source paths](#copy-source-paths). |
 | `customActions` | `[]` | Extra **copy-only** rows appended after `clickActions`, each with an `id`, `label`, `copy` template and optional `icon`. Templates support `{file}`, `{absPath}`, `{name}`, `{line}`, `{column}`, `{location}` and `{chain}`. See [Custom copy actions](#custom-copy-actions). |
 | `menu` | `true` | Enable the modifier + right-click chain picker. |
 | `theme` | `"dark"` | Color theme of the overlay: `"dark"` (the original blue-on-black UI) or `"light"` (white surfaces with darker blue accents for contrast). See [Theme](#theme). |
@@ -334,7 +336,7 @@ tabToComponents({
 | `overlay` | `"all"` | `"all"` injects the browser runtime through client modules (works in every framework, including React Router's streamed SSR). `"entry"` only injects it into `entry.client.*` modules. `false` disables the runtime (markers only). |
 | `ssr` | `true` | Also annotate server-rendered markup, keeping server and client props identical during hydration. Set `false` if you snapshot SSR HTML. |
 | `include` / `exclude` | — | RegExp or RegExp[] matched against project-relative paths. `node_modules`, `dist`, `build`, `.react-router` and `public` are always excluded. |
-| `editor` | **`"code"`** | IDE that opens the source. **VS Code is the default**; pass `"cursor"`, `"trae"`, `"webstorm"`, … for a preset, `"auto"` for Vite's auto-detection/`LAUNCH_EDITOR`, or a `{ command, args }` object / launcher function. See [Choosing the editor](#choosing-the-editor). |
+| `editor` | **`"code"`** | IDE that opens the source. **VS Code is the default**; pass `"cursor"`, `"trae"`, `"winc"`, `"rscode"`, `"webstorm"`, … for a preset, `"auto"` for Vite's auto-detection/`LAUNCH_EDITOR`, or a `{ command, args }` object / launcher function. See [Choosing the editor](#choosing-the-editor). |
 | `editorEndpoint` | `"__ttc/open-in-editor"` | Endpoint (relative to `base`) used to open files. Defaults to the plugin's own endpoint (VS Code/default editor), or `"__open-in-editor"` for `editor: "auto"`. |
 | `log` | `true` | Print the startup banner (and the selected editor). |
 
@@ -356,6 +358,8 @@ The `editor` option accepts:
 // Built-in presets
 tabToComponents({ editor: "cursor" });
 tabToComponents({ editor: "trae" });
+tabToComponents({ editor: "winc" });
+tabToComponents({ editor: "rscode" });
 tabToComponents({ editor: "webstorm" });
 tabToComponents({ editor: "code" });      // "code-insiders", "codium", "zed", "subl", "vim", "emacs", …
 
@@ -410,14 +414,16 @@ What the presets launch:
 
 | Editor family | Presets | Arguments |
 | --- | --- | --- |
-| VS Code family | `code`, `code-insiders`, `vscode`, `codium`, `vscodium`, `cursor`, `windsurf`, `trae`, `antigravity` | `-r -g <file>:<line>:<column>` |
+| VS Code family | `code`, `code-insiders`, `vscode`, `codium`, `vscodium`, `cursor`, `windsurf`, `trae`, `antigravity`, `rscode` | `-r -g <file>:<line>:<column>` |
 | JetBrains | `webstorm`, `idea`, `pycharm`, `phpstorm`, `goland`, `rubymine`, `clion`, `rider`, `appcode`, `fleet` | `--line <line> --column <column> <file>` |
-| Colon-style | `zed`, `subl`, `sublime`, `atom`, `charm`, `wstorm`, `textmate` | `<file>:<line>:<column>` |
+| Colon-style | `winc`, `zed`, `subl`, `sublime`, `atom`, `charm`, `wstorm`, `textmate` | `<file>:<line>:<column>` |
 | Vim family | `vim`, `nvim`, `mvim`, `gvim`, `neovim` | `+call cursor(<line>, <column>) <file>` |
 | Emacs | `emacs`, `emacsclient` | `+<line>:<column> <file>` |
 | Notepad++ | `notepad++` | `-n<line> -c<column> <file>` |
 
 Anything not in the table is treated as a command name and launched with `<file>:<line>:<column>` appended (works for most VS Code forks). Use a command template or the object form when your IDE needs different flags.
+
+`winc` launches the [Winc](https://github.com/DEEIX-AI/Winc) IDE CLI with the colon-style target; `rscode` launches the [RSCode](https://github.com/rokartur/rscode) IDE CLI with the VS Code-family flags. Install each IDE and make sure its CLI command is available on `PATH` on the dev-server machine before selecting the preset or its per-IDE action.
 
 The plugin's endpoints only accept files inside the Vite project root — requests handed to Vite's endpoint in `editor: "auto"` mode are validated by the plugin before Vite sees them — and the command runs on the **dev-server machine**, exactly like `launch-editor`. If your dev server runs in a container, WSL or over SSH, use the function form (e.g. POST to a helper on your machine) or `editor: "auto"` with `LAUNCH_EDITOR` pointing at a wrapper script.
 
@@ -430,11 +436,19 @@ If the editor cannot be launched, the terminal receives the error and a toast in
 ```ts
 tabToComponents({
   editor: "auto", // still used by the plain "open" row
-  clickActions: ["open", "open-code", "open-cursor", "open-webstorm", "open-trae"],
+  clickActions: [
+    "open",
+    "open-code",
+    "open-cursor",
+    "open-webstorm",
+    "open-trae",
+    "open-winc",
+    "open-rscode",
+  ],
 });
 ```
 
-Each `open-*` action launches its own IDE on the dev-server machine: `"open-code"` → `code` and `"open-cursor"` → `cursor` (VS Code-family arguments), `"open-webstorm"` → `webstorm` (JetBrains arguments: `--line <line> --column <column> <file>`), and `"open-trae"` → `trae` (VS Code-family arguments, `-r -g <file>:<line>:<column>`). They do not read `editor` — the plain `"open"` row is the one that follows it, including `editor: "auto"` — and each command must be runnable from the dev-server machine (on `PATH`, or reachable as that command). If an IDE is missing, the terminal logs the failure and the toast shows the `path:line:column` to copy.
+Each `open-*` action launches its own IDE on the dev-server machine: `"open-code"` → `code`, `"open-cursor"` → `cursor`, `"open-trae"` → `trae` and `"open-rscode"` → `rscode` use VS Code-family arguments (`-r -g <file>:<line>:<column>`); `"open-webstorm"` → `webstorm` uses JetBrains arguments (`--line <line> --column <column> <file>`); and `"open-winc"` → `winc` receives `<file>:<line>:<column>`. They do not read `editor` — the plain `"open"` row is the one that follows it, including `editor: "auto"` — and each command must be runnable from the dev-server machine (on `PATH`, or reachable as that command). If an IDE is missing, the terminal logs the failure and the toast shows the `path:line:column` to copy.
 
 ---
 
@@ -462,7 +476,7 @@ Verified against real dev servers, SSR renders and production builds. The full 1
 | Remix | v2 **2.17.5** on Vite **6.4.5** (React 18 only; v2 supports Vite 5/6); v1 has no Vite integration |
 | Next.js | **16.4.3** — **not supported**: `next dev` uses Turbopack (default) or webpack, not Vite; Next.js 16 accepts React 18.2+ (Pages Router) and React 19 (App Router) upstream |
 | `@vitejs/plugin-react` | **4.7.0** on Vite 5; **5.1.4** on the Vite 7 suite; **6.1.2** on Vite 8 |
-| Editors | **VS Code (`code`) by default**; presets for the VS Code family (incl. **Cursor/Trae**), JetBrains, Zed, Sublime, Vim, Emacs; command templates and custom launcher functions; `editor: "auto"` for Vite's `launch-editor` auto-detection |
+| Editors | **VS Code (`code`) by default**; presets for the VS Code family (incl. **Cursor/Trae/RSCode**), **Winc**, JetBrains, Zed, Sublime, Vim, Emacs; command templates and custom launcher functions; `editor: "auto"` for Vite's `launch-editor` auto-detection |
 
 Known compatibility constraints (not plugin bugs):
 
@@ -493,7 +507,7 @@ Known compatibility constraints (not plugin bugs):
 The plugin is dev-only. Make sure you run the dev server (not `vite preview`/`build`), that `tabToComponents()` is in `vite.config.ts` (or Astro's `vite.plugins`), and that the startup banner is printed. If the file you click lives in `node_modules` or is generated MDX output, it is intentionally not instrumented. Astro `.astro` markup is not instrumented either — only the React/JSX modules inside hydrated islands are.
 
 **The editor does not open.**
-The default editor is **VS Code** (`code`), so `code` must be on `PATH` (in VS Code: *Shell Command: Install 'code' command in PATH*). Watch the terminal for a `Could not launch "code"` message and the browser network tab for `__ttc/open-in-editor?file=…`. To use another IDE, pass `editor: "cursor"` / `"trae"` / `"webstorm"` / a command template / a function. To fall back to Vite's detection + `LAUNCH_EDITOR`, pass `editor: "auto"`. The toast shows the exact path to open manually.
+The default editor is **VS Code** (`code`), so `code` must be on `PATH` (in VS Code: *Shell Command: Install 'code' command in PATH*). Watch the terminal for a `Could not launch "code"` message and the browser network tab for `__ttc/open-in-editor?file=…`. To use another IDE, pass `editor: "cursor"` / `"trae"` / `"winc"` / `"rscode"` / `"webstorm"` / a command template / a function. To fall back to Vite's detection + `LAUNCH_EDITOR`, pass `editor: "auto"`. The toast shows the exact path to open manually.
 
 **The line number is off by a constant on Vite 5 or Vite 7.**
 You are on `@vitejs/plugin-react` 4.x, which prepends its Fast Refresh preamble before the JSX transform and shifts the positions it reports. Put `tabToComponents()` first in the plugins array (on Vite 5 that is the only supported pairing, so keep that order); on Vite 6/7 you can also upgrade to `@vitejs/plugin-react` ≥ 5.1, and on Vite 8 ≥ 5.2 (or 6.x).

@@ -293,16 +293,24 @@ describe("per-IDE click actions", () => {
   let fakeBinDir: string;
   let cursorLog: string;
   let webstormLog: string;
+  let wincLog: string;
+  let rscodeLog: string;
   let previousPath: string | undefined;
 
   beforeAll(async () => {
     fakeBinDir = fs.mkdtempSync(path.join(os.tmpdir(), "ttc-fake-ides-"));
     cursorLog = path.join(fakeBinDir, "cursor.log");
     webstormLog = path.join(fakeBinDir, "webstorm.log");
+    wincLog = path.join(fakeBinDir, "winc.log");
+    rscodeLog = path.join(fakeBinDir, "rscode.log");
     fs.rmSync(cursorLog, { force: true });
     fs.rmSync(webstormLog, { force: true });
+    fs.rmSync(wincLog, { force: true });
+    fs.rmSync(rscodeLog, { force: true });
     writeRecordingShim(fakeBinDir, "cursor", cursorLog);
     writeRecordingShim(fakeBinDir, "webstorm", webstormLog);
+    writeRecordingShim(fakeBinDir, "winc", wincLog);
+    writeRecordingShim(fakeBinDir, "rscode", rscodeLog);
 
     previousPath = process.env.PATH;
     process.env.PATH = `${fakeBinDir}${path.delimiter}${previousPath ?? ""}`;
@@ -318,7 +326,7 @@ describe("per-IDE click actions", () => {
         reactPlugin(),
         tabToComponents({
           log: false,
-          clickActions: ["open-cursor", "open-webstorm"],
+          clickActions: ["open-cursor", "open-webstorm", "open-winc", "open-rscode"],
         }),
       ],
       server: { port: 0, strictPort: false, host: "127.0.0.1" },
@@ -366,6 +374,36 @@ describe("per-IDE click actions", () => {
     const log = readLog(webstormLog);
     expect(log).toContain("--line 20 --column 9");
     expect(log).toContain(file);
+  });
+
+  it("launches `winc` with a single file:line:column argument", async () => {
+    const expected = playgroundMarker("src/App.tsx", 20, 9);
+    const response = await fetch(
+      new URL(
+        `/__ttc/open-in-editor?file=${encodeURIComponent(expected)}&ide=winc`,
+        base,
+      ),
+    );
+    expect(response.status).toBe(200);
+
+    await waitFor(() => readLog(wincLog).includes(expected));
+    const log = readLog(wincLog);
+    expect(log.trim()).toBe(expected);
+  });
+
+  it("launches `rscode` with the VS Code family arguments", async () => {
+    const expected = playgroundMarker("src/App.tsx", 20, 9);
+    const response = await fetch(
+      new URL(
+        `/__ttc/open-in-editor?file=${encodeURIComponent(expected)}&ide=rscode`,
+        base,
+      ),
+    );
+    expect(response.status).toBe(200);
+
+    await waitFor(() => readLog(rscodeLog).includes(expected));
+    const log = readLog(rscodeLog);
+    expect(log.trim()).toBe(`-r -g ${expected}`);
   });
 
   it("rejects an ide id the plugin does not handle", async () => {

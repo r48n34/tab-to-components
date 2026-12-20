@@ -24,6 +24,7 @@ compat/**/.vite/
 examples/
 PUBLISHING.md
 /.agent-teams
+releases/
 
 # Plasmo browser extension build artifacts
 packages/tab-to-components-extension/build/

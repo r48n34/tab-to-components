@@ -342,7 +342,7 @@ describe("clickActions option", () => {
     ).toEqual(["open"]);
   });
 
-  it("passes the four per-IDE open actions through in order", () => {
+  it("passes the six per-IDE open actions through in order", () => {
     expect(
       clientPayload(
         createPlugin({
@@ -351,10 +351,19 @@ describe("clickActions option", () => {
             "open-code",
             "open-webstorm",
             "open-trae",
+            "open-winc",
+            "open-rscode",
           ],
         }),
       ).clickActions,
-    ).toEqual(["open-cursor", "open-code", "open-webstorm", "open-trae"]);
+    ).toEqual([
+      "open-cursor",
+      "open-code",
+      "open-webstorm",
+      "open-trae",
+      "open-winc",
+      "open-rscode",
+    ]);
   });
 
   it("keeps per-IDE actions ordered among the copy actions and dedupes them", () => {
@@ -495,7 +504,7 @@ describe("editor option", () => {
   });
 
   it("switches to the plugin's own endpoint for a named editor", () => {
-    for (const editor of ["cursor", "trae", "webstorm", "pi", "code"]) {
+    for (const editor of ["cursor", "trae", "webstorm", "winc", "rscode", "pi", "code"]) {
       expect(clientPayload(createPlugin({ editor })).editorEndpoint, editor).toBe(
         "__ttc/open-in-editor",
       );
@@ -776,4 +785,3 @@ describe("resolved client config", () => {
     expect((plugin.load as AnyFn).call({}, "/src/App.tsx")).toBeNull();
   });
 });
-

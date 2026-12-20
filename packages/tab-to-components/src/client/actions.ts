@@ -40,6 +40,10 @@ export function sourceActionIde(action: ClickAction): EditorIde | null {
       return "webstorm";
     case "open-trae":
       return "trae";
+    case "open-winc":
+      return "winc";
+    case "open-rscode":
+      return "rscode";
     default:
       return null;
   }
@@ -62,6 +66,10 @@ export function sourceActionIcon(action: ClickAction): MenuIconName {
       return "open-webstorm";
     case "open-trae":
       return "open-trae";
+    case "open-winc":
+      return "open-winc";
+    case "open-rscode":
+      return "open-rscode";
     case "copy-file":
       return "copy-file";
     case "copy-path":
@@ -94,6 +102,10 @@ export function sourceActionLabel(action: ClickAction): string {
       return `Open in ${IDE_LABELS.webstorm}`;
     case "open-trae":
       return `Open in ${IDE_LABELS.trae}`;
+    case "open-winc":
+      return `Open in ${IDE_LABELS.winc}`;
+    case "open-rscode":
+      return `Open in ${IDE_LABELS.rscode}`;
     case "copy-file":
       return "Copy file name";
     case "copy-path":
@@ -169,6 +181,8 @@ export function sourceActionDetail(
     case "open-cursor":
     case "open-webstorm":
     case "open-trae":
+    case "open-winc":
+    case "open-rscode":
     case "copy-location":
       return formatMarker(marker);
   }
@@ -198,6 +212,8 @@ export function sourceActionCopy(
     case "open-cursor":
     case "open-webstorm":
     case "open-trae":
+    case "open-winc":
+    case "open-rscode":
       return null;
     case "copy-file": {
       const text = fileNameOf(marker);

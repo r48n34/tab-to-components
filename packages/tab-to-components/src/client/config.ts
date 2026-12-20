@@ -44,7 +44,7 @@ export type CrosshairUnitSelection =
   | readonly CrosshairUnit[];
 
 /** IDE a per-IDE open action launches on the dev-server machine. */
-export type EditorIde = "code" | "cursor" | "webstorm" | "trae";
+export type EditorIde = "code" | "cursor" | "webstorm" | "trae" | "winc" | "rscode";
 
 /** Human name of each supported IDE (picker labels and toasts). */
 export const IDE_LABELS: Record<EditorIde, string> = {
@@ -52,6 +52,8 @@ export const IDE_LABELS: Record<EditorIde, string> = {
   cursor: "Cursor",
   webstorm: "WebStorm",
   trae: "Trae",
+  winc: "Winc",
+  rscode: "RSCode",
 };
 
 /**
@@ -59,8 +61,9 @@ export const IDE_LABELS: Record<EditorIde, string> = {
  *
  * - `open`: ask the dev server to open the source location in the configured
  *   editor.
- * - `open-code` / `open-cursor` / `open-webstorm` / `open-trae`: ask the dev
- *   server to open it in that specific IDE, regardless of the `editor` option.
+ * - `open-code` / `open-cursor` / `open-webstorm` / `open-trae` / `open-winc` /
+ *   `open-rscode`: ask the dev server to open it in that specific IDE,
+ *   regardless of the `editor` option.
  * - `copy-file`: copy the bare file name (`MyBox.tsx`).
  * - `copy-path`: copy the project-relative path (`app/components/MyBox.tsx`).
  * - `copy-full-path`: copy the absolute path (`D:/proj/app/components/MyBox.tsx`).
@@ -76,6 +79,8 @@ export type ClickAction =
   | "open-cursor"
   | "open-webstorm"
   | "open-trae"
+  | "open-winc"
+  | "open-rscode"
   | "copy-file"
   | "copy-path"
   | "copy-full-path"
@@ -223,6 +228,8 @@ const CLICK_ACTIONS: readonly ClickAction[] = [
   "open-cursor",
   "open-webstorm",
   "open-trae",
+  "open-winc",
+  "open-rscode",
   "copy-file",
   "copy-path",
   "copy-full-path",

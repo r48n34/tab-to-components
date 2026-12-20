@@ -206,9 +206,18 @@ describe("resolveConfig", () => {
           "open-code",
           "open-webstorm",
           "open-trae",
+          "open-winc",
+          "open-rscode",
         ],
       }).clickActions,
-    ).toEqual(["open-cursor", "open-code", "open-webstorm", "open-trae"]);
+    ).toEqual([
+      "open-cursor",
+      "open-code",
+      "open-webstorm",
+      "open-trae",
+      "open-winc",
+      "open-rscode",
+    ]);
 
     expect(
       resolveConfig({
@@ -227,6 +236,12 @@ describe("resolveConfig", () => {
     expect(
       resolveConfig({ clickActions: "open-webstorm" as never }).clickActions,
     ).toEqual(["open-webstorm"]);
+    expect(
+      resolveConfig({ clickActions: "open-winc" as never }).clickActions,
+    ).toEqual(["open-winc"]);
+    expect(
+      resolveConfig({ clickActions: "open-rscode" as never }).clickActions,
+    ).toEqual(["open-rscode"]);
   });
 
   it("drops unknown click actions and falls back to the defaults", () => {
